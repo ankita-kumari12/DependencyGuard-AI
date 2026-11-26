@@ -11,6 +11,11 @@ from dotenv import load_dotenv
 from google import genai
 
 load_dotenv()
+def get_gemini_api_key():
+    try:
+        return st.secrets["GEMINI_API_KEY"]
+    except Exception:
+        return os.getenv("GEMINI_API_KEY")
 
 # =====================================================
 # 1. PAGE CONFIGURATION
@@ -505,7 +510,7 @@ def generate_ai_explanation(
 ):
     """Generate a plain-language explanation using Gemini."""
 
-    api_key = os.getenv("GEMINI_API_KEY")
+    api_key = get_gemini_api_key()
 
     if not api_key:
         return None, "Gemini API key was not found. Check your .env file."
@@ -617,7 +622,7 @@ with st.sidebar:
 
     st.caption("OSV vulnerability database connected")
 
-    if os.getenv("GEMINI_API_KEY"):
+    if get_gemini_api_key():
 
         st.caption("Gemini AI connected")
 
