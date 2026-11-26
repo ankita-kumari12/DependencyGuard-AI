@@ -1,0 +1,10 @@
+
+streamlit
+pandas
+plotly
+requests
+packaging
+cvss
+google-genai
+python-dotenv
+
